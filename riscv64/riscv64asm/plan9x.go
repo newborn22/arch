@@ -73,7 +73,7 @@ goSyntaxSwitch:
 
 	case ADDIW:
 		if inst.Args[2].(Simm).Imm == 0 {
-			op = "MOVW"
+			op = "SEXTW"
 			args = args[:len(args)-1]
 		}
 
@@ -328,6 +328,12 @@ goSyntaxSwitch:
 		if inst.Args[1].(Reg) == X0 {
 			op = "NEG"
 			args[1] = args[2]
+			args = args[:len(args)-1]
+		}
+
+	case ADD_UW:
+		if inst.Args[2].(Reg) == X0 {
+			op = "ZEXTW"
 			args = args[:len(args)-1]
 		}
 
